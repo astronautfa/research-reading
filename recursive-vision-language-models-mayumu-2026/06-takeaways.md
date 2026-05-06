@@ -1,0 +1,43 @@
+# 06 — Takeaways (additive)
+
+## What I'm keeping in long-term memory
+- **"Iteration depth as a latent variable predicted from input features."** This is the single mental flip RVLM is asking you to make on top of RLM. Don't fix `max_iterations`; predict it per case. The cost of even a hand-set 4-feature score is much smaller than the cost of running every easy case at the worst-case budget.
+- **"First turn multimodal, rest text-only."** A free 70-80% per-iteration cost win for any vision-REPL pipeline. If the image is in the REPL, you don't need to keep sending it to the LM. Just do this by default.
+- **"Prompt-as-clinical-protocol."** When the workflow is well-known, *write it as Python in the prompt* and let the model execute the template. The model becomes a workflow runner with reasoning gaps to fill, not an autonomous agent. This is much more reliable and much more auditable than letting the model freelance.
+- **"Two-document philosophy."** Engineer-readable trace + domain-expert-readable PDF. Both required; neither alone is enough. Not optional for any regulated domain.
+- **"Trust-by-design as orthogonal contribution axis."** When you can't beat the SOTA on metrics, find an orthogonal axis (regulatory, ethical, deployability) and make *that* the main argument. Hedge precisely — say "the mechanisms support the obligations," not "we are compliant."
+- **"Backward-compatible additive contributions."** When extending an existing method, make the addition `optional=None` so the original behaviour is preserved. Reviewers can attack each contribution independently.
+- **"Cross-modal discrepancy detection is structurally impossible in single-pass VLMs."** Not a benchmark trick; a real architectural advantage. Whenever you can produce *independent* descriptions of related views and *then* compare them, you find inconsistencies the original input-fusion would have papered over.
+- **"Acknowledge framework-level failure rates honestly."** RVLM's 62.5% success rate is the most striking number in the paper. Reporting it cost the paper less in credibility than hiding it would have.
+
+## Hooks for recall (analogies, mnemonics, mental models)
+- **"`max_iterations` is a feature of the input, not a feature of the system."** That's the entire RecursionRouter mental flip in one sentence.
+- **"R-S-S":** Router (depth as latent), Stall (productivity check), Synthesis (cross-modal). The three RVLM design choices in three letters.
+- **"Image goes into the REPL, not into every prompt."** Once you've seen this design, every other vision-agent pipeline looks wasteful.
+- **"Survey → describe → synthesise → return."** The four-step trajectory that emerges (because the prompt encodes it) for any RVLM medical-imaging task. Memorable; portable.
+- **"Engineer trace + clinician PDF."** Two documents, two audiences, one source of truth. Don't ask the engineer to read PDFs; don't ask the clinician to read JSONL.
+- **"Compliance-by-mechanism, not compliance-by-claim."** Map regulatory dimensions to specific code-level features. Don't claim compliance — show the artefacts.
+- **"Trust framework as Table 2."** A 6-row table mapping (Trust Dimension → Mechanism → Implication) is the most reusable rhetorical artefact in this paper. Lift verbatim for any regulated-domain paper.
+- **"Inference-only specialisation."** Take a general method (RLM), add a domain layer (vision + medical prompts + router), ship without fine-tuning. This is the *cheapest* path from a generic LLM substrate to a domain prototype.
+
+## Things I'll apply to my own work
+- For any **agent over multimodal input** (medical images, technical drawings, satellite, microscopy): default architecture is "input lives in the REPL, model writes code that queries it through domain primitives."
+- For any **iterative agent**: stop fixing `max_iterations`. At minimum, hand-set a domain-feature scoring function. Even a 4-feature linear model is better than one global hyperparameter.
+- For any **regulated-domain LLM application**: include a "trust dimension table" mapping the regulatory framework to specific code-level mechanisms. EU AI Act / ISO 42001 / NIST AI RMF for medical; HIPAA / FDA SaMD for medical-US-specific; SOC2 / ISO 27001 / PCI for fintech; GDPR for data-handling.
+- For **sub-LM call orchestration**: parallelise from day one (`asyncio.gather`). RVLM and RLM both leave this on the table; you don't need to.
+- For **prompt design in workflow-known domains**: write the workflow as Python in the prompt. *Especially* for medical / legal / financial workflows where the steps are well-codified.
+- For **evaluation when n is small**: report the denominator with the percentage. "100% of 9" is more honest than "100%."
+- For **release engineering**: visualiser + multi-backend support + multi-environment sandbox + AGENTS.md + GitHub Actions. The repo is part of the argument.
+- For **medical-extension thinking**: RVLM is the right substrate for "agent over a patient's full imaging study." Fork `_repos/rvlm/` rather than start from scratch. RLM is the right substrate for "agent over a patient's full chart text." Both substrates compose — a unified RLM+RVLM agent over `(text_chart, imaging_studies)` is the natural next step for a clinical-AI prototype.
+
+## Connections to other papers I've read
+- **RLM (Zhang 2026):** **direct parent class.** Read RLM first; RVLM literally subclasses it (`class RVLM(RLM)`, `rvlm/rvlm.py:41`) and reuses every piece of the orchestration machinery. RVLM extends RLM in three places: (1) image support in the REPL, (2) the optional router, (3) the multimodal-only-on-iter-0 cost optimisation. Everything else is unchanged.
+- **RecursiveMAS (Yang 2026):** **conceptual cousin for adaptive depth.** RecursionRouter is the discrete, hand-set, inference-only version of the dynamic-depth controller RecursiveMAS approximates with a learned mechanism. The deployment plan is now clearer: prototype with RVLM (closed-API friendly, no training, hand-set router) → if the agent topology stabilises and you need cheap inference, train a RecursiveMAS-style controller in the same shape.
+- **Ferber 2025 (oncology agent):** **the application-style cousin.** Both papers tackle clinical AI but with opposite philosophies. Ferber: hand-engineered domain tools (OncoKB, MedSAM, GROBID) over a fixed agent loop. RVLM: hand-engineered prompts over a generic REPL substrate. RVLM is *easier to extend* (new modality = new prompt template); Ferber is *more domain-grounded* (each tool is curated). For a real medical product, the right answer is probably hybrid — RVLM substrate + Ferber-style domain tools.
+- **CodeAct (Wang et al. 2024):** **shared scaffold ancestor.** Both RLM and RVLM trace lineage to CodeAct. RVLM = CodeAct + (vision primitives + adaptive depth + governance framing). Whenever I see a "CodeAct-style" vision agent, the question to ask is now: *does it decouple multimodal-first-turn from text-only-thereafter?* That single architectural choice is the cost-vs-quality lever.
+- **PonderNet (Banino et al. 2021):** **conceptual ancestor of the router.** PonderNet treats compute as a learned latent variable; RecursionRouter does the same with hand-set domain features. The future-work direction (§7.6) is the path back to PonderNet — outcome-supervised learning of the router weights.
+- **MemSAM / Med-PaLM M / LLaVA-Med:** **the medical-VLM cluster RVLM doesn't compare to.** All single-pass. RVLM should be benchmarked against at least one of them on the same MIMIC-CXR validation set. Until then, "more auditable than single-pass" is plausible but unquantified.
+- **ViperGPT / Visual Program / Visual Chain-of-Code:** **the program-synthesis-for-vision cluster.** RVLM's distinguishing features are (a) persistent REPL state across iterations, (b) recursive sub-VLM calls. The ViperGPT-style methods are *single-shot* code synthesis; RVLM is *iterative*.
+
+## Updates over time
+- **2026-05-06 — initial entry.** Read paper end to end. Read repo (`rvlm/rvlm.py`, `rvlm/router.py`, `rvlm/prompts.py`, `examples/brats_example.py`, partial `examples/mimic_example.py`, `examples/latex_report.py` structure, `rvlm/core/rlm.py` extension points) end to end. Wrote 01-06. The biggest takeaway is the *RecursionRouter* framing — depth-as-latent-variable predicted from input features — which is the missing piece in RLM and could be lifted into any iterative agent without major surgery. Second-biggest is the *trust-by-design table* as a rhetorical move that converts engineering claims into governance claims when quantitative evidence is weak. The combination of these two patterns is broadly portable beyond medical imaging — any regulated domain with a clearly-codifiable workflow.

@@ -1,0 +1,235 @@
+{
+  "main": {
+    "id": "7d184a66725b64b4",
+    "type": "split",
+    "children": [
+      {
+        "id": "cccb75ed278b379a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "de9a41cc46a5a2c5",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "recursive-language-models-zhang-2026/03-writing-craft.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "03-writing-craft"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "f9331b23de3dcb7a",
+    "type": "split",
+    "children": [
+      {
+        "id": "0551825590b97114",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1425780a6445d4ce",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "d0e5d4cbe1052ec7",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "a677f7a83b93357a",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "f3ca3216befb13be",
+    "type": "split",
+    "children": [
+      {
+        "id": "0727c9807f098626",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "70283a7243c94242",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "recursive-language-models-zhang-2026/03-writing-craft.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for 03-writing-craft"
+            }
+          },
+          {
+            "id": "71892fa77f2f302d",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "recursive-language-models-zhang-2026/03-writing-craft.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from 03-writing-craft"
+            }
+          },
+          {
+            "id": "97757545583ddc06",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "fad2133a33b06eca",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "212bfd494b9445fd",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "recursive-language-models-zhang-2026/03-writing-craft.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of 03-writing-craft"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "1425780a6445d4ce",
+  "lastOpenFiles": [
+    "recursive-vision-language-models-mayumu-2026/06-takeaways.md",
+    "recursive-vision-language-models-mayumu-2026/05-questions.md",
+    "recursive-vision-language-models-mayumu-2026/04-glossary.md",
+    "recursive-vision-language-models-mayumu-2026/03-writing-craft.md",
+    "recursive-vision-language-models-mayumu-2026/02-deep-read.md",
+    "recursive-vision-language-models-mayumu-2026/01-summary.md",
+    "recursive-vision-language-models-mayumu-2026/README.md",
+    "recursive-vision-language-models-mayumu-2026/2603.24224v1.pdf",
+    "recursive-vision-language-models-mayumu-2026",
+    "_repos/rvlm/visualizer/src/components/ui/tooltip.tsx",
+    "_repos/rvlm/visualizer/src/components/ui/tabs.tsx",
+    "_repos/rvlm/visualizer/src/components/ui/separator.tsx",
+    "_repos/rvlm/visualizer/src/components/ui/scroll-area.tsx",
+    "_repos/rvlm/visualizer/src/components/ui/resizable.tsx",
+    "_repos/rvlm/visualizer/src/components/ui/dropdown-menu.tsx",
+    "_repos/rvlm/visualizer/src/components/ui/collapsible.tsx",
+    "_repos/rvlm/visualizer/src/components/ui/card.tsx",
+    "_repos/rvlm/visualizer/public/window.svg",
+    "_repos/rvlm/visualizer/public/vercel.svg",
+    "_repos/rvlm/visualizer/public/next.svg",
+    "_repos/rvlm/visualizer/public/globe.svg",
+    "_repos/rvlm/visualizer/public/file.svg",
+    "_repos/rvlm/visualizer/README.md",
+    "_repos/rvlm/paper/temp/mimic_report-1.png",
+    "_repos/rvlm/paper/temp/fig1.png",
+    "_repos/rvlm/paper/temp/brats_report-1.png",
+    "_repos/rvlm/media/visualizer.png",
+    "_repos/rvlm/media/teaser.png",
+    "_repos/rvlm/README.md",
+    "_repos/rvlm/CONTRIBUTING.md",
+    "_repos/rvlm/AGENTS.md",
+    "recursive-language-models-zhang-2026/01-summary.md",
+    "recursive-language-models-zhang-2026/README.md",
+    "recursive-language-models-zhang-2026/06-takeaways.md",
+    "recursive-language-models-zhang-2026/05-questions.md",
+    "recursive-language-models-zhang-2026/04-glossary.md",
+    "recursive-language-models-zhang-2026/03-writing-craft.md",
+    "recursive-language-models-zhang-2026/02-deep-read.md",
+    "recursive-multi-agent-systems-yang-2026/02-deep-read.md",
+    "_repos/rlm/visualizer/README.md",
+    "_repos/rlm/tests/README.md",
+    "_repos/rlm/docs/api/rlm.md",
+    "_repos/rlm/docs/getting-started.md",
+    "_repos/rlm/docs/architecture.md",
+    "_repos/rlm/README.md",
+    "_repos/rlm/CONTRIBUTING.md"
+  ]
+}
